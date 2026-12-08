@@ -43,7 +43,7 @@ export default function HeroSection({
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#8C7A7B] sm:text-lg">
-            Di Velvet &amp; Blush Nails, setiap helai kuku dirawat dengan presisi
+            Di Viinails, setiap helai kuku dirawat dengan presisi
             Russian manicure dan sentuhan seni gel Korea yang lembut, feminin,
             serta tahan lama — menghadirkan ketenangan mewah di setiap kunjungan.
           </p>

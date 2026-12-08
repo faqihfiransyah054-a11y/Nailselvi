@@ -44,7 +44,7 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
           </span>
           <div className="flex flex-col leading-none">
             <span className="font-serif text-lg font-semibold tracking-tight text-[#4A4240] sm:text-xl">
-              Velvet &amp; Blush
+              Viinails
             </span>
             <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#8C7A7B]">
               Nail Atelier

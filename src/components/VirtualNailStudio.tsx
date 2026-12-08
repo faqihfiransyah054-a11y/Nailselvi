@@ -30,50 +30,90 @@ interface VirtualNailStudioProps {
 
 const FINGER_NAMES = ["Ibu Jari", "Telunjuk", "Tengah", "Manis", "Kelingking"];
 
-interface FingerGeometry {
-  cx: number;
-  cy: number;
+// Single continuous outer contour of a relaxed, graceful feminine hand (420x520)
+const UNIFIED_HAND_PATH = `
+  M 164 520
+  C 164 478, 161 446, 150 416
+  C 138 384, 118 358, 108 326
+  C 100 300, 93 272, 93 250
+  C 93 236, 99 228, 107 228
+  C 115 228, 121 236, 123 250
+  C 126 268, 132 288, 141 300
+  C 145 305, 149 302, 151 290
+  C 153 272, 151 252, 150 232
+  C 149 200, 149 162, 150 124
+  C 150 108, 154 100, 161 100
+  C 168 100, 172 108, 173 124
+  C 175 158, 177 196, 181 224
+  C 183 230, 188 230, 190 223
+  C 192 192, 193 144, 195 106
+  C 196 90, 200 82, 207 82
+  C 214 82, 218 90, 219 106
+  C 221 144, 222 192, 224 223
+  C 226 230, 231 230, 233 224
+  C 236 196, 239 154, 241 122
+  C 242 106, 247 98, 253 98
+  C 260 98, 264 106, 264 122
+  C 265 156, 264 198, 265 232
+  C 266 239, 271 240, 273 234
+  C 277 208, 281 180, 284 162
+  C 286 148, 291 142, 297 143
+  C 303 144, 306 152, 305 166
+  C 303 196, 299 232, 296 268
+  C 293 318, 287 362, 272 400
+  C 260 430, 255 468, 256 520
+  Z
+`;
+
+interface NailAnchor {
+  nx: number;
+  ny: number;
   angle: number;
-  scaleX: number;
-  scaleY: number;
+  sx: number;
+  sy: number;
 }
 
-// Finger tip positions aligned neatly to our SVG hand illustration
-const FINGER_GEOMETRIES: FingerGeometry[] = [
-  { cx: 98, cy: 258, angle: -34, scaleX: 0.92, scaleY: 0.88 },
-  { cx: 162, cy: 138, angle: -5, scaleX: 0.94, scaleY: 0.96 },
-  { cx: 215, cy: 112, angle: 1, scaleX: 1.0, scaleY: 1.05 },
-  { cx: 267, cy: 130, angle: 6, scaleX: 0.94, scaleY: 0.96 },
-  { cx: 314, cy: 180, angle: 15, scaleX: 0.82, scaleY: 0.84 },
+// Nail bed anchors aligned cleanly inside each rounded fingertip of UNIFIED_HAND_PATH
+const NAIL_ANCHORS: NailAnchor[] = [
+  // 0: Ibu Jari (Thumb)
+  { nx: 108, ny: 244, angle: -11, sx: 0.72, sy: 0.74 },
+  // 1: Telunjuk (Index)
+  { nx: 161, ny: 114, angle: -2.2, sx: 0.74, sy: 0.8 },
+  // 2: Tengah (Middle)
+  { nx: 207, ny: 97, angle: 0, sx: 0.78, sy: 0.86 },
+  // 3: Manis (Ring)
+  { nx: 253, ny: 113, angle: 2.2, sx: 0.73, sy: 0.8 },
+  // 4: Kelingking (Pinky)
+  { nx: 294, ny: 156, angle: 6.2, sx: 0.64, sy: 0.7 },
 ];
 
 function getNailShapePath(shape: NailShape): string {
   switch (shape) {
     case "Almond":
-      return "M -13 20 C -14 2, -9 -18, 0 -24 C 9 -18, 14 2, 13 20 C 8 25, -8 25, -13 20 Z";
+      return "M -11 16 C -11.5 1, -7.5 -14, 0 -20 C 7.5 -14, 11.5 1, 11 16 C 6.5 20.5, -6.5 20.5, -11 16 Z";
     case "Coffin":
-      return "M -13 20 L -11 -8 L -7 -23 L 7 -23 L 11 -8 L 13 20 C 8 25, -8 25, -13 20 Z";
+      return "M -11 16 L -9.5 -6 L -6 -19.5 L 6 -19.5 L 9.5 -6 L 11 16 C 6.5 20.5, -6.5 20.5, -11 16 Z";
     case "Square":
-      return "M -13 20 L -13 -19 Q -13 -22 -10 -22 L 10 -22 Q 13 -22 13 -19 L 13 20 C 8 25, -8 25, -13 20 Z";
+      return "M -11 16 L -11 -16 Q -11 -18.5 -8 -18.5 L 8 -18.5 Q 11 -18.5 11 -16 L 11 16 C 6.5 20.5, -6.5 20.5, -11 16 Z";
     case "Stiletto":
-      return "M -13 20 C -13 3, -7 -14, 0 -28 C 7 -14, 13 3, 13 20 C 8 25, -8 25, -13 20 Z";
+      return "M -11 16 C -11 2, -6 -12, 0 -23.5 C 6 -12, 11 2, 11 16 C 6.5 20.5, -6.5 20.5, -11 16 Z";
     case "Round":
-      return "M -13 20 L -13 -6 C -13 -18, -7 -21, 0 -21 C 7 -21, 13 -18, 13 -6 L 13 20 C 8 25, -8 25, -13 20 Z";
+      return "M -11 16 L -11 -4 C -11 -14, -6 -17, 0 -17 C 6 -17, 11 -14, 11 -4 L 11 16 C 6.5 20.5, -6.5 20.5, -11 16 Z";
   }
 }
 
 function getFrenchTipPath(shape: NailShape): string {
   switch (shape) {
     case "Almond":
-      return "M -11 -4 C -5 1, 5 1, 11 -4 C 9 -15, 4 -21, 0 -24 C -4 -21, -9 -15, -11 -4 Z";
+      return "M -9.5 -3.5 C -4 0.5, 4 0.5, 9.5 -3.5 C 7.5 -12.5, 3.2 -17.5, 0 -20 C -3.2 -17.5, -7.5 -12.5, -9.5 -3.5 Z";
     case "Coffin":
-      return "M -11 -7 C -5 -3, 5 -3, 11 -7 L 7 -23 L -7 -23 Z";
+      return "M -9.5 -6.5 C -4 -2.5, 4 -2.5, 9.5 -6.5 L 6 -19.5 L -6 -19.5 Z";
     case "Square":
-      return "M -13 -9 C -6 -5, 6 -5, 13 -9 L 13 -19 Q 13 -22 10 -22 L -10 -22 Q -13 -22 -13 -19 Z";
+      return "M -11 -8 C -4.8 -4.5, 4.8 -4.5, 11 -8 L 11 -16 Q 11 -18.5 8 -18.5 L -8 -18.5 Q -11 -18.5 -11 -16 Z";
     case "Stiletto":
-      return "M -10 -3 C -4 2, 4 2, 10 -3 C 6 -15, 2 -23, 0 -28 C -2 -23, -6 -15, -10 -3 Z";
+      return "M -8.5 -2.5 C -3.5 1.5, 3.5 1.5, 8.5 -2.5 C 5 -12.5, 1.8 -19, 0 -23.5 C -1.8 -19, -5 -12.5, -8.5 -2.5 Z";
     case "Round":
-      return "M -13 -7 C -6 -3, 6 -3, 13 -7 C 13 -18, 7 -21, 0 -21 C -7 -21, -13 -18, -13 -7 Z";
+      return "M -11 -5.5 C -4.8 -2, 4.8 -2, 11 -5.5 C 11 -14, 6 -17, 0 -17 C -6 -17, -11 -14, -11 -5.5 Z";
   }
 }
 
@@ -179,7 +219,7 @@ export default function VirtualNailStudio({
             className="soft-card relative overflow-hidden rounded-[24px] p-5 sm:p-8 lg:col-span-5"
           >
             {/* Top Mode Selector */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D8A7B1]/15">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8A7B1]/15 pb-4">
               <div className="flex items-center gap-2">
                 <Hand className="h-4 w-4 text-[#C28A96]" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#8C7A7B]">
@@ -208,26 +248,65 @@ export default function VirtualNailStudio({
 
             {/* Hand Canvas */}
             <div className="relative mx-auto mt-3 flex flex-col items-center">
-              <div className="relative w-full max-w-[360px] rounded-[20px] bg-gradient-to-b from-[#FAF7F5] to-[#F4E1E0]/45 p-2">
+              <div className="relative w-full max-w-[370px] rounded-[20px] bg-gradient-to-b from-[#FAF7F5] to-[#F4E1E0]/45 p-2">
                 <svg
-                  viewBox="0 0 400 440"
-                  className="h-auto w-full select-none drop-shadow-[0_14px_24px_rgba(74,66,64,0.08)]"
+                  viewBox="0 0 420 520"
+                  className="h-auto w-full select-none"
                   role="img"
                   aria-label="Ilustrasi Tangan Virtual Nail Customizer"
                 >
                   <defs>
-                    {/* Soft studio skin gradient */}
-                    <linearGradient id="handSkin" x1="0.2" y1="0" x2="0.8" y2="1">
-                      <stop offset="0%" stopColor="#F6DDD3" />
-                      <stop offset="60%" stopColor="#EBCAB9" />
-                      <stop offset="100%" stopColor="#E1BBA8" />
+                    <clipPath id="unifiedHandClip">
+                      <path d={UNIFIED_HAND_PATH} />
+                    </clipPath>
+
+                    {/* Soft outer shadow only around the seamless hand silhouette */}
+                    <filter
+                      id="handOuterShadow"
+                      x="-20%"
+                      y="-15%"
+                      width="140%"
+                      height="135%"
+                    >
+                      <feDropShadow
+                        dx="0"
+                        dy="14"
+                        stdDeviation="15"
+                        floodColor="#8C675E"
+                        floodOpacity="0.16"
+                      />
+                    </filter>
+
+                    {/* Soft blur for organic subsurface shading inside the hand */}
+                    <filter id="skinBlur" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="8" />
+                    </filter>
+
+                    {/* Warm natural ivory-peach skin base */}
+                    <linearGradient
+                      id="skinBaseGrad"
+                      x1="0.2"
+                      y1="0"
+                      x2="0.85"
+                      y2="1"
+                    >
+                      <stop offset="0%" stopColor="#FCE9DF" />
+                      <stop offset="52%" stopColor="#F3D4C5" />
+                      <stop offset="100%" stopColor="#E6BFAE" />
                     </linearGradient>
-                    {/* Subtle knuckle shading */}
-                    <linearGradient id="fingerShade" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#D6A896" stopOpacity="0.25" />
-                      <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.15" />
-                      <stop offset="100%" stopColor="#C89683" stopOpacity="0.22" />
-                    </linearGradient>
+
+                    {/* Subtle radial flush at fingertips & knuckles */}
+                    <radialGradient id="rosyFlush" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#E9B2A6" stopOpacity="0.42" />
+                      <stop offset="100%" stopColor="#E9B2A6" stopOpacity="0" />
+                    </radialGradient>
+
+                    {/* Soft dorsal palm highlight */}
+                    <radialGradient id="dorsalGlow" cx="48%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#FFF5EE" stopOpacity="0.65" />
+                      <stop offset="100%" stopColor="#FFF5EE" stopOpacity="0" />
+                    </radialGradient>
+
                     {/* Pearl chrome iridescent sheen */}
                     <linearGradient id="pearlSheen" x1="0" y1="0" x2="1" y2="1">
                       <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.72" />
@@ -235,219 +314,294 @@ export default function VirtualNailStudio({
                       <stop offset="70%" stopColor="#F4D4E0" stopOpacity="0.48" />
                       <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.6" />
                     </linearGradient>
+
                     {/* Gloss highlight */}
                     <linearGradient id="glossShine" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.82" />
                       <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
                     </linearGradient>
                   </defs>
 
-                  {/* Soft background aura circle */}
+                  {/* Soft studio aura circle */}
                   <circle
-                    cx="200"
-                    cy="210"
-                    r="165"
+                    cx="208"
+                    cy="258"
+                    r="175"
                     fill="#F4E1E0"
-                    opacity="0.35"
+                    opacity="0.36"
                   />
 
-                  {/* Hand & Fingers Vector Silhouette */}
-                  <g>
-                    {/* Wrist & Palm */}
-                    <path
-                      d="M 122 440 L 128 315 C 122 292, 96 274, 82 256 C 72 243, 89 228, 106 244 L 138 272 L 144 150 C 145 130, 179 130, 179 152 L 182 246 L 197 122 C 199 102, 232 102, 232 124 L 231 244 L 250 140 C 253 121, 285 124, 283 145 L 274 256 L 301 186 C 306 168, 333 175, 327 195 L 296 304 L 284 440 Z"
-                      fill="url(#handSkin)"
-                    />
-                    {/* Soft subtle finger contour shading */}
-                    <path
-                      d="M 144 150 C 145 130, 179 130, 179 152 L 182 246 L 197 122 C 199 102, 232 102, 232 124 L 231 244 L 250 140 C 253 121, 285 124, 283 145 L 274 256 L 301 186 C 306 168, 333 175, 327 195 L 296 304 L 284 440 L 122 440 Z"
-                      fill="url(#fingerShade)"
-                      opacity="0.45"
-                    />
-                    {/* Delicate knuckle lines */}
-                    <path
-                      d="M 152 195 Q 162 192 172 195 M 204 176 Q 214 173 224 176 M 256 190 Q 266 187 276 190 M 300 226 Q 308 224 316 227"
-                      stroke="#C99B88"
-                      strokeWidth="1.3"
-                      strokeLinecap="round"
-                      fill="none"
-                      opacity="0.45"
-                    />
-                  </g>
+                  {/* Slight natural resting tilt (~4 deg) for an effortless editorial pose */}
+                  <g transform="rotate(-4, 210, 320)">
+                    {/* Seamless Unified Hand Silhouette */}
+                    <g filter="url(#handOuterShadow)">
+                      <path d={UNIFIED_HAND_PATH} fill="url(#skinBaseGrad)" />
+                    </g>
 
-                  {/* 5 Interactive Nails */}
-                  {FINGER_GEOMETRIES.map((geo, idx) => {
-                    const nailColor =
-                      design.fingerColors[idx] ?? design.color.hex;
-                    const nailAccent =
-                      design.fingerAccents[idx] ?? design.accent;
-                    const isFocused = selectedFinger === idx;
-                    const nailPath = getNailShapePath(design.shape);
-                    const frenchPath = getFrenchTipPath(design.shape);
-                    const clipId = `nail-clip-${idx}`;
+                    {/* Organic Subsurface Shading & Dimension Clipped Inside Hand */}
+                    <g clipPath="url(#unifiedHandClip)">
+                      {/* Soft light across back of palm */}
+                      <ellipse
+                        cx="212"
+                        cy="325"
+                        rx="68"
+                        ry="82"
+                        fill="url(#dorsalGlow)"
+                      />
 
-                    return (
+                      {/* Subtle edge shadow around outer contour for 3D roundness */}
+                      <path
+                        d={UNIFIED_HAND_PATH}
+                        fill="none"
+                        stroke="#C99280"
+                        strokeWidth="11"
+                        opacity="0.28"
+                        filter="url(#skinBlur)"
+                      />
+
+                      {/* Soft blurred depth shadows in finger web valleys */}
                       <g
-                        key={idx}
-                        transform={`translate(${geo.cx}, ${geo.cy}) rotate(${geo.angle}) scale(${geo.scaleX}, ${geo.scaleY})`}
-                        onClick={() =>
-                          setSelectedFinger(isFocused ? "all" : idx)
-                        }
-                        className="cursor-pointer group"
+                        fill="#C88E7B"
+                        opacity="0.32"
+                        filter="url(#skinBlur)"
                       >
-                        <defs>
-                          <clipPath id={clipId}>
-                            <path d={nailPath} />
-                          </clipPath>
-                        </defs>
+                        <ellipse cx="148" cy="292" rx="10" ry="16" />
+                        <ellipse cx="186" cy="226" rx="8" ry="18" />
+                        <ellipse cx="228" cy="226" rx="8" ry="18" />
+                        <ellipse cx="269" cy="238" rx="7.5" ry="16" />
+                      </g>
 
-                        {/* Selection halo ring */}
-                        {isFocused && (
-                          <path
-                            d={nailPath}
-                            fill="none"
-                            stroke="#C28A96"
-                            strokeWidth="4.5"
-                            opacity="0.65"
-                            transform="scale(1.16)"
-                          />
-                        )}
-
-                        {/* Cuticle bed shadow */}
-                        <path
-                          d={nailPath}
-                          fill="#D4A393"
-                          opacity="0.35"
-                          transform="translate(0, 1.8)"
+                      {/* Gentle rosy-peach warmth on fingertips & knuckles */}
+                      <g>
+                        <circle cx="108" cy="245" r="22" fill="url(#rosyFlush)" />
+                        <circle cx="161" cy="118" r="20" fill="url(#rosyFlush)" />
+                        <circle cx="207" cy="100" r="21" fill="url(#rosyFlush)" />
+                        <circle cx="253" cy="116" r="20" fill="url(#rosyFlush)" />
+                        <circle cx="294" cy="160" r="18" fill="url(#rosyFlush)" />
+                        {/* Subtle MCP knuckle warmth */}
+                        <ellipse
+                          cx="218"
+                          cy="245"
+                          rx="65"
+                          ry="18"
+                          fill="url(#rosyFlush)"
+                          opacity="0.7"
                         />
+                      </g>
 
-                        {/* Base Nail Polish */}
-                        <path
-                          d={nailPath}
-                          fill={nailColor}
-                          stroke="#FFFFFF"
-                          strokeOpacity="0.65"
-                          strokeWidth="0.9"
-                          className="transition-all duration-300"
-                        />
+                      {/* Ultra-subtle anatomical joint crease lines */}
+                      <g
+                        fill="none"
+                        stroke="#C8917F"
+                        strokeWidth="0.95"
+                        strokeLinecap="round"
+                        opacity="0.26"
+                      >
+                        <path d="M 103 272 Q 110 270 117 272" />
+                        <path d="M 155 182 Q 162 180 169 182" />
+                        <path d="M 156 146 Q 161 144.5 167 146" />
+                        <path d="M 200 172 Q 207 170 214 172" />
+                        <path d="M 201 134 Q 207 132.5 213 134" />
+                        <path d="M 245 180 Q 252 178 259 180" />
+                        <path d="M 247 144 Q 252 142.5 258 144" />
+                        <path d="M 284 202 Q 290 200 296 202" />
+                        <path d="M 288 176 Q 293 175 298 176" />
+                      </g>
+                    </g>
 
-                        {/* Clipped Accents Layer */}
-                        <g clipPath={`url(#${clipId})`}>
-                          {/* Accent: Chrome / Pearl */}
-                          {nailAccent === "Chrome / Pearl" && (
-                            <>
-                              <rect
-                                x="-20"
-                                y="-35"
-                                width="40"
-                                height="70"
-                                fill="url(#pearlSheen)"
-                              />
-                              <ellipse
-                                cx="-3"
-                                cy="-3"
-                                rx="6"
-                                ry="14"
-                                fill="#FFFFFF"
-                                opacity="0.48"
-                              />
-                            </>
-                          )}
+                    {/* 5 Interactive Nails Seated Naturally in Fingertips */}
+                    {NAIL_ANCHORS.map((anchor, idx) => {
+                      const nailColor =
+                        design.fingerColors[idx] ?? design.color.hex;
+                      const nailAccent =
+                        design.fingerAccents[idx] ?? design.accent;
+                      const isFocused = selectedFinger === idx;
+                      const nailPath = getNailShapePath(design.shape);
+                      const frenchPath = getFrenchTipPath(design.shape);
+                      const clipId = `nail-clip-${idx}`;
 
-                          {/* Accent: French Tip */}
-                          {nailAccent === "French Tip" && (
+                      return (
+                        <g
+                          key={idx}
+                          transform={`translate(${anchor.nx}, ${anchor.ny}) rotate(${anchor.angle}) scale(${anchor.sx}, ${anchor.sy})`}
+                          onClick={() =>
+                            setSelectedFinger(isFocused ? "all" : idx)
+                          }
+                          className="cursor-pointer group"
+                        >
+                          <defs>
+                            <clipPath id={clipId}>
+                              <path d={nailPath} />
+                            </clipPath>
+                          </defs>
+
+                          {/* Selection halo ring */}
+                          {isFocused && (
                             <path
-                              d={frenchPath}
-                              fill={
-                                nailColor.toLowerCase() === "#fbf7f2"
-                                  ? "#D8A7B1"
-                                  : "#FFFDFB"
-                              }
-                              opacity="0.94"
+                              d={nailPath}
+                              fill="none"
+                              stroke="#C28A96"
+                              strokeWidth="3.8"
+                              opacity="0.72"
+                              transform="scale(1.16)"
                             />
                           )}
 
-                          {/* Accent: Glitter */}
-                          {nailAccent === "Glitter" && (
-                            <g>
-                              <rect
-                                x="-15"
-                                y="-30"
-                                width="30"
-                                height="25"
-                                fill="#FFFFFF"
-                                opacity="0.22"
-                              />
-                              {[
-                                [-6, -15, 1.4, "#FFFDF9"],
-                                [4, -18, 1.2, "#F9E3C6"],
-                                [0, -10, 1.6, "#FFFFFF"],
-                                [-7, -5, 1.1, "#F4D5DF"],
-                                [6, -7, 1.5, "#FFFDF9"],
-                                [-2, 1, 1.0, "#F9E3C6"],
-                                [5, 4, 1.2, "#FFFFFF"],
-                                [-5, 9, 0.9, "#FFFFFF"],
-                                [2, 13, 1.1, "#F9E3C6"],
-                              ].map(([gx, gy, gr, gc], gIdx) => (
-                                <circle
-                                  key={gIdx}
-                                  cx={gx as number}
-                                  cy={gy as number}
-                                  r={gr as number}
-                                  fill={gc as string}
-                                  opacity="0.9"
-                                />
-                              ))}
-                            </g>
-                          )}
+                          {/* Soft, delicate cuticle fold shadow */}
+                          <path
+                            d="M -10.5 15.5 C -6 21.5, 6 21.5, 10.5 15.5"
+                            fill="none"
+                            stroke="#D39B8B"
+                            strokeWidth="1.4"
+                            strokeLinecap="round"
+                            opacity="0.48"
+                          />
 
-                          {/* Accent: Minimalist Flower */}
-                          {nailAccent === "Minimalist Flower" && (
-                            <g transform="translate(2, 2)">
-                              {[0, 72, 144, 216, 288].map((deg) => (
+                          {/* Subtle side nail bed shadow */}
+                          <path
+                            d={nailPath}
+                            fill="#C99180"
+                            opacity="0.2"
+                            transform="translate(0, 1.1)"
+                          />
+
+                          {/* Base Nail Polish */}
+                          <path
+                            d={nailPath}
+                            fill={nailColor}
+                            stroke="#E4B8AA"
+                            strokeOpacity="0.4"
+                            strokeWidth="0.65"
+                            className="transition-all duration-300"
+                          />
+
+                          {/* Clipped Accents Layer */}
+                          <g clipPath={`url(#${clipId})`}>
+                            {/* Accent: Chrome / Pearl */}
+                            {nailAccent === "Chrome / Pearl" && (
+                              <>
+                                <rect
+                                  x="-18"
+                                  y="-32"
+                                  width="36"
+                                  height="64"
+                                  fill="url(#pearlSheen)"
+                                />
                                 <ellipse
-                                  key={deg}
-                                  cx="0"
-                                  cy="-4.2"
-                                  rx="2.3"
-                                  ry="3.6"
-                                  fill="#FFFDFB"
-                                  opacity="0.94"
-                                  transform={`rotate(${deg})`}
+                                  cx="-2.5"
+                                  cy="-3"
+                                  rx="5"
+                                  ry="12"
+                                  fill="#FFFFFF"
+                                  opacity="0.46"
                                 />
-                              ))}
-                              <circle cx="0" cy="0" r="2" fill="#E6C280" />
-                              {/* tiny second bud */}
-                              <circle
-                                cx="-6.5"
-                                cy="-9"
-                                r="1.4"
-                                fill="#FFFDFB"
-                                opacity="0.85"
-                              />
-                            </g>
-                          )}
+                              </>
+                            )}
 
-                          {/* Specular Gloss Reflection on every nail */}
-                          <ellipse
-                            cx="-4.5"
-                            cy="-2"
-                            rx="2.6"
-                            ry="13"
-                            fill="url(#glossShine)"
-                            transform="rotate(-4)"
+                            {/* Accent: French Tip */}
+                            {nailAccent === "French Tip" && (
+                              <path
+                                d={frenchPath}
+                                fill={
+                                  nailColor.toLowerCase() === "#fbf7f2"
+                                    ? "#D8A7B1"
+                                    : "#FFFDFB"
+                                }
+                                opacity="0.94"
+                              />
+                            )}
+
+                            {/* Accent: Glitter */}
+                            {nailAccent === "Glitter" && (
+                              <g>
+                                <rect
+                                  x="-14"
+                                  y="-28"
+                                  width="28"
+                                  height="23"
+                                  fill="#FFFFFF"
+                                  opacity="0.2"
+                                />
+                                {[
+                                  [-5, -13, 1.15, "#FFFDF9"],
+                                  [3.5, -15, 1.05, "#F9E3C6"],
+                                  [0, -8.5, 1.3, "#FFFFFF"],
+                                  [-5.5, -3.5, 0.95, "#F4D5DF"],
+                                  [4.8, -5.5, 1.2, "#FFFDF9"],
+                                  [-1.5, 1, 0.85, "#F9E3C6"],
+                                  [3.8, 4, 1.05, "#FFFFFF"],
+                                  [-3.8, 7.5, 0.8, "#FFFFFF"],
+                                  [1.5, 11.5, 0.95, "#F9E3C6"],
+                                ].map(([gx, gy, gr, gc], gIdx) => (
+                                  <circle
+                                    key={gIdx}
+                                    cx={gx as number}
+                                    cy={gy as number}
+                                    r={gr as number}
+                                    fill={gc as string}
+                                    opacity="0.92"
+                                  />
+                                ))}
+                              </g>
+                            )}
+
+                            {/* Accent: Minimalist Flower */}
+                            {nailAccent === "Minimalist Flower" && (
+                              <g transform="translate(1.5, 2)">
+                                {[0, 72, 144, 216, 288].map((deg) => (
+                                  <ellipse
+                                    key={deg}
+                                    cx="0"
+                                    cy="-3.6"
+                                    rx="1.9"
+                                    ry="3"
+                                    fill="#FFFDFB"
+                                    opacity="0.94"
+                                    transform={`rotate(${deg})`}
+                                  />
+                                ))}
+                                <circle cx="0" cy="0" r="1.7" fill="#E6C280" />
+                                <circle
+                                  cx="-5.2"
+                                  cy="-7.5"
+                                  r="1.15"
+                                  fill="#FFFDFB"
+                                  opacity="0.85"
+                                />
+                              </g>
+                            )}
+
+                            {/* Subtle lunula near cuticle */}
+                            <ellipse
+                              cx="0"
+                              cy="15.5"
+                              rx="6.5"
+                              ry="4"
+                              fill="#FFFFFF"
+                              opacity="0.24"
+                            />
+
+                            {/* Specular Gloss Reflection on every nail */}
+                            <ellipse
+                              cx="-3.8"
+                              cy="-2"
+                              rx="2"
+                              ry="10.5"
+                              fill="url(#glossShine)"
+                              transform="rotate(-4)"
+                            />
+                          </g>
+
+                          {/* Hover invisible hit helper */}
+                          <path
+                            d={nailPath}
+                            fill="transparent"
+                            className="hover:stroke-[#C28A96] hover:stroke-[1.5]"
                           />
                         </g>
-
-                        {/* Hover invisible hit helper */}
-                        <path
-                          d={nailPath}
-                          fill="transparent"
-                          className="hover:stroke-[#C28A96] hover:stroke-[1.5]"
-                        />
-                      </g>
-                    );
-                  })}
+                      );
+                    })}
+                  </g>
                 </svg>
               </div>
 

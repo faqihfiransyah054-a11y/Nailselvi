@@ -46,7 +46,7 @@ export default function TestimonialsHygieneSection() {
               <span>Kind Words from Our Guests</span>
             </span>
             <h2 className="mt-4 font-serif text-3xl font-medium text-[#4A4240] sm:text-4xl">
-              Cerita Ketenangan di Velvet &amp; Blush
+              Cerita Ketenangan di Viinails
             </h2>
           </div>
 

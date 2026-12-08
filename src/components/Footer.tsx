@@ -23,7 +23,7 @@ export default function Footer() {
               </span>
               <div>
                 <p className="font-serif text-xl font-semibold text-[#4A4240]">
-                  Velvet &amp; Blush Nails
+                  Viinails
                 </p>
                 <p className="text-[10px] uppercase tracking-[0.22em] text-[#8C7A7B]">
                   Soft Aesthetic Nail Atelier
@@ -39,7 +39,7 @@ export default function Footer() {
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              href="https://wa.me/6281234567890?text=Halo%20Velvet%20%26%20Blush%20Nails%2C%20saya%20ingin%20bertanya%20mengenai%20jadwal%20appointment."
+              href="https://wa.me/6281234567890?text=Halo%20Viinails%2C%20saya%20ingin%20bertanya%20mengenai%20jadwal%20appointment."
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D8A7B1] to-[#C9939F] px-5 py-2.5 text-xs font-semibold text-white soft-shadow-button transition-all"
@@ -87,7 +87,7 @@ export default function Footer() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/80 text-[#C28A96]">
                   <Instagram className="h-4 w-4" />
                 </span>
-                <span>@velvetblush.nails</span>
+                <span>@viinails.studio</span>
               </a>
               <a
                 href="https://tiktok.com"
@@ -98,7 +98,7 @@ export default function Footer() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/80 text-[#C28A96] font-serif text-xs font-semibold">
                   TT
                 </span>
-                <span>@velvetblush.atelier</span>
+                <span>@viinails.atelier</span>
               </a>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#D8A7B1]/20 pt-6 text-xs text-[#8C7A7B] sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Velvet &amp; Blush Nails. Seluruh hak
+            © {new Date().getFullYear()} Viinails. Seluruh hak
             cipta dilindungi.
           </p>
           <p>Crafted with soft elegance in Warm Cream &amp; Dusty Rose.</p>

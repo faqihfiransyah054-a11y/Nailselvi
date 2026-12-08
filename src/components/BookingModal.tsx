@@ -54,7 +54,7 @@ export default function BookingModal({
   };
 
   const whatsappText = encodeURIComponent(
-    `Halo Velvet & Blush Nails! Saya ${
+    `Halo Viinails! Saya ${
       customerName || "tamu"
     } ingin konfirmasi reservasi:\n` +
       `• Tanggal: ${selectedDate} (${selectedSlot})\n` +

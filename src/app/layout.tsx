@@ -12,7 +12,7 @@ import "@fontsource/plus-jakarta-sans/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Velvet & Blush Nails — Soft Aesthetic Nail Art Studio",
+  title: "Viinails — Soft Aesthetic Nail Art Studio",
   description:
     "Studio nail art berkonsep lembut, feminin, dan higienis dengan layanan Russian Manicure, Korean Syrup Gel, serta Virtual Nail Studio interaktif.",
 };

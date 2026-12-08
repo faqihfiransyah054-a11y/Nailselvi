@@ -13,7 +13,7 @@ import {
 export const NAIL_COLORS: NailColorOption[] = [
   {
     id: "sheer-pink",
-    code: "VB-01",
+    code: "VN-01",
     name: "Sheer Rosewater",
     category: "Sheer Pink",
     hex: "#F4D6DA",
@@ -21,7 +21,7 @@ export const NAIL_COLORS: NailColorOption[] = [
   },
   {
     id: "milky-white",
-    code: "VB-02",
+    code: "VN-02",
     name: "Milky Cloud",
     category: "Milky White",
     hex: "#FBF7F2",
@@ -29,7 +29,7 @@ export const NAIL_COLORS: NailColorOption[] = [
   },
   {
     id: "warm-nude",
-    code: "VB-03",
+    code: "VN-03",
     name: "Cashmere Nude",
     category: "Nude",
     hex: "#E6CBBF",
@@ -37,7 +37,7 @@ export const NAIL_COLORS: NailColorOption[] = [
   },
   {
     id: "dusty-rose",
-    code: "VB-04",
+    code: "VN-04",
     name: "Velvet Dusty Rose",
     category: "Pastel",
     hex: "#D8A7B1",
@@ -45,7 +45,7 @@ export const NAIL_COLORS: NailColorOption[] = [
   },
   {
     id: "sage-green",
-    code: "VB-05",
+    code: "VN-05",
     name: "Soft Sage Mist",
     category: "Sage Green",
     hex: "#BCC9B8",
@@ -53,7 +53,7 @@ export const NAIL_COLORS: NailColorOption[] = [
   },
   {
     id: "peach-syrup",
-    code: "VB-06",
+    code: "VN-06",
     name: "Korean Peach Syrup",
     category: "Pastel",
     hex: "#F2C6B8",
@@ -61,7 +61,7 @@ export const NAIL_COLORS: NailColorOption[] = [
   },
   {
     id: "lavender-milk",
-    code: "VB-07",
+    code: "VN-07",
     name: "Lilac Chiffon",
     category: "Pastel",
     hex: "#DDD2E2",
@@ -69,7 +69,7 @@ export const NAIL_COLORS: NailColorOption[] = [
   },
   {
     id: "mocha-taupe",
-    code: "VB-08",
+    code: "VN-08",
     name: "Almond Latte",
     category: "Nude",
     hex: "#C9B0A6",
@@ -143,7 +143,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     category: "Korean Style",
     price: 325000,
     durationMins: 90,
-    colorCodes: ["VB-06 Peach Syrup", "VB-01 Sheer Rosewater"],
+    colorCodes: ["VN-06 Peach Syrup", "VN-01 Sheer Rosewater"],
     description:
       "Efek gel transparan ala Seoul dengan gradasi blush halus dan aksen embun kristal bening.",
     image: "/images/lookbook-korean.png",
@@ -158,7 +158,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     category: "Bridal",
     price: 390000,
     durationMins: 110,
-    colorCodes: ["VB-02 Milky Cloud", "VB-01 Sheer Rosewater"],
+    colorCodes: ["VN-02 Milky Cloud", "VN-01 Sheer Rosewater"],
     description:
       "Putih susu lembut dengan mikro mutiara dan kelopak bunga 3D minimalis untuk hari istimewa.",
     image: "/images/lookbook-bridal.png",
@@ -173,7 +173,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     category: "French Twist",
     price: 295000,
     durationMins: 85,
-    colorCodes: ["VB-03 Cashmere Nude", "VB-04 Dusty Rose"],
+    colorCodes: ["VN-03 Cashmere Nude", "VN-04 Dusty Rose"],
     description:
       "Interpretasi modern French manicure berujung tipis dusty rose dengan sentuhan champagne.",
     image: "/images/lookbook-french.png",
@@ -188,7 +188,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     category: "Minimalist",
     price: 265000,
     durationMins: 75,
-    colorCodes: ["VB-05 Soft Sage Mist", "VB-02 Milky Cloud"],
+    colorCodes: ["VN-05 Soft Sage Mist", "VN-02 Milky Cloud"],
     description:
       "Garis bersih geometris lembut memadukan sage pastel dan ruang negatif natural yang menenangkan.",
     image: "/images/lookbook-minimalist.png",
@@ -203,7 +203,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     category: "3D Gel",
     price: 410000,
     durationMins: 120,
-    colorCodes: ["VB-01 Sheer Rosewater", "VB-04 Dusty Rose"],
+    colorCodes: ["VN-01 Sheer Rosewater", "VN-04 Dusty Rose"],
     description:
       "Gel bening bertekstur riak air di atas aura blush pink berkilau mutiara lembut.",
     image: "/images/lookbook-3dgel.png",
@@ -218,7 +218,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     category: "Minimalist",
     price: 275000,
     durationMins: 75,
-    colorCodes: ["VB-01 Sheer Rosewater", "VB-02 Milky Cloud"],
+    colorCodes: ["VN-01 Sheer Rosewater", "VN-02 Milky Cloud"],
     description:
       "Tampilan kuku sehat berkilau satin mutiara dengan tone rosewater yang menyatu dengan warna kulit.",
     image: "/images/hero-nails.png",
@@ -329,7 +329,7 @@ export const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     group: "addon",
     price: 65000,
     durationMins: 25,
-    note: "Gratis jika masih terdapat gel dari Velvet & Blush",
+    note: "Gratis jika masih terdapat gel dari Viinails",
   },
   {
     id: "est-chrome",
@@ -413,7 +413,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     treatment: "BIAB Strengthening + Micro French",
     rating: 5,
     quote:
-      "Kuku asliku dulu tipis dan gampang patah. Setelah rutin treatment BIAB di Velvet & Blush, sekarang bisa punya almond nails panjang alami. Setiap alat dibuka langsung dari pouch steril!",
+      "Kuku asliku dulu tipis dan gampang patah. Setelah rutin treatment BIAB di Viinails, sekarang bisa punya almond nails panjang alami. Setiap alat dibuka langsung dari pouch steril!",
     visitDate: "3 minggu lalu",
   },
   {
