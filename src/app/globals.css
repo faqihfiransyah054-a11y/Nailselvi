@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #FAF7F5;
+  --color-cream-dark: #F3EDE9;
+  --color-blush: #F4E1E0;
+  --color-blush-soft: #F9EEED;
+  --color-rose: #D8A7B1;
+  --color-rose-deep: #C28A96;
+  --color-taupe: #4A4240;
+  --color-mauve: #8C7A7B;
+  --color-sage: #B7C4B6;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF7F5;
+  color: #4A4240;
+}
+
+body {
+  background-color: #FAF7F5;
+  color: #4A4240;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #F4E1E0;
+  color: #4A4240;
+}
+
+/* Soft glassmorphism utility */
+.glass-nav {
+  background: rgba(250, 247, 245, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(216, 167, 177, 0.18);
+}
+
+.soft-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(216, 167, 177, 0.22);
+  box-shadow: 0 18px 45px -18px rgba(74, 66, 64, 0.08),
+              0 4px 16px -6px rgba(216, 167, 177, 0.16);
+}
+
+.soft-shadow-button {
+  box-shadow: 0 10px 28px -8px rgba(216, 167, 177, 0.55);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #E4C9CD;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D8A7B1;
+}
